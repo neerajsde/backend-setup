@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────
+# Last Min Delivery — Backend .gitignore
+# ─────────────────────────────────────────
+
+# ── Dependencies ──────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ── Build Output ──────────────────────────
+dist/
+build/
+out/
+
+# ── Environment Variables ─────────────────
+.env
+.env.*
+!.env.example        # keep the example template committed
+
+# ── Logs ──────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Prisma ────────────────────────────────
+/generated/
+prisma/generated/
+
+# ── TypeScript ────────────────────────────
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ── OS / Editor ───────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+!.vscode/extensions.json   # allow sharing recommended extensions
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Testing ───────────────────────────────
+coverage/
+.nyc_output/
+test-results/
+*.spec.js.map
+
+# ── Docker ────────────────────────────────
+# (docker-compose files are committed; ignore runtime data)
+docker-data/
+.docker/
+
+# ── AWS / Cloud ───────────────────────────
+.aws/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ── Uploads / Media (locally generated) ───
+uploads/
+tmp/
+temp/
+
+# ── Misc ──────────────────────────────────
+.cache/
+.turbo/
+.eslintcache
+.stylelintcache
+*.local

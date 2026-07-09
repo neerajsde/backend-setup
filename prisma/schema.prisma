@@ -1,0 +1,172 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// =====================================================
+// USERS
+// =====================================================
+
+enum UserPresence {
+  online
+  offline
+}
+
+enum UserStatus {
+  active
+  inactive
+  suspended
+  deleted
+}
+
+enum UserOtpPurpose {
+  login
+  password_reset
+  sensitive_action
+}
+
+model User {
+  id        String   @id @default(uuid())
+  fullName  String   @db.VarChar(255)
+
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  phoneNumber   String?  @db.VarChar(50)
+
+  presence  UserPresence @default(offline)
+  isActive  Boolean  @default(true)
+  status    UserStatus    @default(active)
+
+  sessions      UserSession[]
+  addresses     UserAddress[]
+  otps          UserOtp[]
+  carts         UserCart[]
+  orders        UserOrder[]
+  eventLogs     UserEventLogs[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model UserSession {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  refreshTokenHash  String  @unique
+  previousTokenHash String?
+
+  deviceName String?
+  deviceType String?
+  browser    String?
+  os         String?
+  ip  String?
+
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+model UserAddress {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  addressLine1 String   @db.VarChar(255)
+  addressLine2 String?  @db.VarChar(255)
+  city         String   @db.VarChar(100)
+  state        String   @db.VarChar(100)
+  postalCode   String   @db.VarChar(20)
+  country      String   @db.VarChar(100)
+
+  latitude   Float?
+  longitude  Float?
+
+  isDefault    Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("user_addresses")
+}
+
+model UserOtp {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  purpose   UserOtpPurpose
+  codeHash  String
+
+  expiresAt  DateTime
+  consumedAt DateTime?
+
+  attempts Int @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, purpose])
+  @@map("user_otps")
+}
+
+model UserCart {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items     Json     // Store cart items as JSON
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("user_carts")
+}
+
+model UserOrder {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  orderNumber String   @unique @db.VarChar(100)
+  items       Json     // Store order items as JSON
+  totalAmount Float
+  status      String   @default("PENDING") // PENDING, COMPLETED, CANCELLED
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("user_orders")
+}
+
+model UserEventLogs {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  eventType String   @db.VarChar(100)
+  eventData Json     // Store event data as JSON
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("user_event_logs")
+}
+

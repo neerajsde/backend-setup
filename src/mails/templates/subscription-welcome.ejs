@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to <%= appName %> Newsletter</title>
+  <style>
+    @media only screen and (max-width: 600px) {
+      .wrapper  { padding: 0 !important; }
+      .shell    { width: 100% !important; border-radius: 0 !important; }
+      .header   { padding: 20px 20px 16px !important; }
+      .body     { padding: 24px 20px !important; }
+      .footer   { padding: 16px 20px !important; }
+      .btn      { display: block !important; text-align: center !important; }
+      .svc-cell { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#f0f0f5;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
+  <table role="presentation" class="wrapper" width="100%" cellpadding="0" cellspacing="0" style="background:#f0f0f5;padding:40px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" class="shell" width="560" cellpadding="0" cellspacing="0"
+          style="max-width:560px;width:100%;background:#ffffff;border-radius:12px;border-top:4px solid #7c3aed;border-bottom:1px solid #e5e7eb;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+
+          <!-- Header -->
+          <tr>
+            <td class="header" style="padding:32px 40px 24px;border-bottom:1px solid #f3f4f6;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td><img src="<%= logoUrl %>" alt="<%= appName %>" width="110" style="display:block;height:auto;max-width:110px;" /></td>
+                  <td align="right">
+                    <span style="display:inline-block;padding:4px 12px;background:#f5f3ff;color:#7c3aed;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:6px;border:1px solid #ddd6fe;">
+                      Subscribed
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td class="body" style="padding:36px 40px;">
+
+              <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;">Welcome to the <%= appName %> Newsletter!</h1>
+              <p style="margin:0 0 24px;color:#6b7280;font-size:15px;line-height:1.6;">
+                You're now subscribed with <strong style="color:#111827;"><%= email %></strong>. You'll be among the first to hear about our latest blogs, updates, and exclusive content.
+              </p>
+
+              <!-- What to expect -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                <tr>
+                  <td style="background:#f9fafb;border:1px solid #e5e7eb;border-left:4px solid #7c3aed;border-radius:6px;padding:18px 20px;">
+                    <p style="margin:0 0 10px;color:#7c3aed;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;">What you'll get</p>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                      <tr><td style="color:#374151;font-size:14px;padding-bottom:6px;line-height:1.5;">&#10003;&nbsp; Fresh blog posts on dev, design &amp; marketing</td></tr>
+                      <tr><td style="color:#374151;font-size:14px;padding-bottom:6px;line-height:1.5;">&#10003;&nbsp; Industry insights and trends</td></tr>
+                      <tr><td style="color:#374151;font-size:14px;line-height:1.5;">&#10003;&nbsp; Exclusive updates on new services &amp; launches</td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Services -->
+              <p style="margin:0 0 14px;color:#111827;font-size:15px;font-weight:600;">What we do at <%= appName %></p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+                <tr>
+                  <td class="svc-cell" width="50%" valign="top" style="padding-right:8px;padding-bottom:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:8px;">
+                      <tr><td style="padding:14px 16px;">
+                        <p style="margin:0 0 6px;color:#111827;font-size:13px;font-weight:700;">Development</p>
+                        <p style="margin:0;font-size:12px;line-height:1.8;">
+                          <a href="<%= appUrl %>/services/web-development" style="color:#7c3aed;text-decoration:none;display:block;">Web Development</a>
+                          <a href="<%= appUrl %>/services/app-development" style="color:#7c3aed;text-decoration:none;display:block;">App Development</a>
+                          <a href="<%= appUrl %>/services/backend-development" style="color:#7c3aed;text-decoration:none;display:block;">Backend Development</a>
+                        </p>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="svc-cell" width="50%" valign="top" style="padding-left:8px;padding-bottom:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:8px;">
+                      <tr><td style="padding:14px 16px;">
+                        <p style="margin:0 0 6px;color:#111827;font-size:13px;font-weight:700;">Marketing</p>
+                        <p style="margin:0;font-size:12px;line-height:1.8;">
+                          <a href="<%= appUrl %>/services/seo" style="color:#7c3aed;text-decoration:none;display:block;">SEO</a>
+                          <a href="<%= appUrl %>/services/digital-marketing" style="color:#7c3aed;text-decoration:none;display:block;">Digital Marketing</a>
+                          <a href="<%= appUrl %>/services/social-media-marketing" style="color:#7c3aed;text-decoration:none;display:block;">Social Media Marketing</a>
+                        </p>
+                      </td></tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="svc-cell" width="50%" valign="top" style="padding-right:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:8px;">
+                      <tr><td style="padding:14px 16px;">
+                        <p style="margin:0 0 6px;color:#111827;font-size:13px;font-weight:700;">UI / UX</p>
+                        <p style="margin:0;font-size:12px;line-height:1.8;">
+                          <a href="<%= appUrl %>/services/ui-design" style="color:#7c3aed;text-decoration:none;display:block;">UI Design</a>
+                          <a href="<%= appUrl %>/services/ux-research" style="color:#7c3aed;text-decoration:none;display:block;">UX Research</a>
+                        </p>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="svc-cell" width="50%" valign="top" style="padding-left:8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:8px;">
+                      <tr><td style="padding:14px 16px;">
+                        <p style="margin:0 0 6px;color:#111827;font-size:13px;font-weight:700;">3D Modeling</p>
+                        <p style="margin:0;font-size:12px;line-height:1.8;">
+                          <a href="<%= appUrl %>/services/product-visualization" style="color:#7c3aed;text-decoration:none;display:block;">Product Visualization</a>
+                          <a href="<%= appUrl %>/services/architectural-visualization" style="color:#7c3aed;text-decoration:none;display:block;">Architectural Visualization</a>
+                          <a href="<%= appUrl %>/services/character-modeling" style="color:#7c3aed;text-decoration:none;display:block;">Character Modeling</a>
+                        </p>
+                      </td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Buttons -->
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding-right:12px;">
+                    <a href="<%= appUrl %>/portfolio" class="btn"
+                      style="display:inline-block;padding:12px 24px;background:#7c3aed;color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;">
+                      View Portfolio
+                    </a>
+                  </td>
+                  <td>
+                    <a href="<%= appUrl %>/blog" class="btn"
+                      style="display:inline-block;padding:12px 24px;background:#ffffff;color:#7c3aed;text-decoration:none;border-radius:8px;font-size:14px;font-weight:700;border:1.5px solid #7c3aed;">
+                      Read Blog
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer" style="padding:20px 40px 28px;border-top:1px solid #f3f4f6;text-align:center;">
+              <p style="margin:0 0 6px;color:#9ca3af;font-size:12px;">&copy; <%= year %> <strong><%= appName %></strong>. All rights reserved.</p>
+              <p style="margin:0;color:#d1d5db;font-size:12px;">
+                <a href="<%= unsubscribeUrl %>" style="color:#9ca3af;text-decoration:none;">Unsubscribe</a>
+                &nbsp;&middot;&nbsp;
+                <a href="mailto:<%= supportEmail %>" style="color:#9ca3af;text-decoration:none;">Support</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

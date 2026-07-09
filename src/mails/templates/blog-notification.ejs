@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Post: <%= postTitle %></title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap');
+    
+    @media only screen and (max-width: 600px) {
+      .wrapper  { padding: 0 !important; }
+      .shell    { width: 100% !important; border-radius: 0 !important; }
+      .header   { padding: 24px 20px 20px !important; }
+      .body     { padding: 32px 20px !important; }
+      .footer   { padding: 20px 20px !important; }
+      .btn-container { display: block !important; }
+      .btn      { display: block !important; text-align: center !important; margin-bottom: 12px !important; padding-right: 0 !important; }
+      .pill     { margin-bottom: 6px !important; }
+      .h1       { font-size: 24px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#f8fafc;font-family:'Outfit', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;-webkit-font-smoothing:antialiased;">
+
+  <table role="presentation" class="wrapper" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8fafc;padding:40px 16px;">
+    <tr>
+      <td align="center">
+        
+        <!-- Main Shell -->
+        <table role="presentation" class="shell" width="600" cellpadding="0" cellspacing="0" 
+          style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05);border:1px solid #e2e8f0;">
+          
+          <!-- Gradient Top Bar -->
+          <tr>
+            <td style="height:6px;background:linear-gradient(90deg, #7c3aed 0%, #a855f7 100%);"></td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td class="header" style="padding:40px 48px 32px;background-color:#ffffff;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <img src="<%= logoUrl %>" alt="<%= appName %>" width="120" style="display:block;height:auto;max-width:120px;" />
+                  </td>
+                  <td align="right">
+                    <span style="display:inline-block;padding:6px 14px;background-color:#f5f3ff;color:#7c3aed;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:99px;border:1px solid #ddd6fe;">
+                      Flash News
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Cover Image -->
+          <% if (coverImage) { %>
+          <tr>
+            <td style="padding:0;line-height:0;">
+              <img src="<%= coverImage %>" alt="<%= postTitle %>" width="100%"
+                style="display:block;width:100%;max-height:300px;object-fit:cover;border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9;" />
+            </td>
+          </tr>
+          <% } %>
+
+          <!-- Body Content -->
+          <tr>
+            <td class="body" style="padding:48px 48px 40px;">
+              
+              <!-- Categories -->
+              <% if (categories && categories.length > 0) { %>
+              <div style="margin-bottom:20px;">
+                <% categories.slice(0, 3).forEach(function(cat) { %>
+                <span class="pill" style="display:inline-block;margin-right:8px;padding:4px 12px;background-color:#eff6ff;color:#3b82f6;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:capitalize;border-radius:6px;">
+                  <%= cat %>
+                </span>
+                <% }); %>
+              </div>
+              <% } %>
+
+              <h1 class="h1" style="margin:0 0 16px;font-size:30px;font-weight:700;color:#0f172a;line-height:1.2;letter-spacing:-0.5px;">
+                <%= postTitle %>
+              </h1>
+
+              <% if (excerpt) { %>
+              <p style="margin:0 0 32px;color:#475569;font-size:17px;line-height:1.7;">
+                <%= excerpt %>
+              </p>
+              <% } %>
+
+              <!-- Author Info -->
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:40px;">
+                <tr>
+                  <td style="vertical-align:middle;padding-right:12px;">
+                    <div style="width:40px;height:40px;background-color:#f1f5f9;border-radius:50%;display:inline-block;text-align:center;line-height:40px;color:#64748b;font-weight:700;font-size:16px;border:1px solid #e2e8f0;">
+                      <%= authorName.charAt(0) %>
+                    </div>
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <p style="margin:0;color:#64748b;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">By</p>
+                    <p style="margin:0;color:#0f172a;font-size:15px;font-weight:700;"><%= authorName %></p>
+                    <p style="margin:0;color:#94a3b8;font-size:12px;"><%= publishedDate %></p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Call to Action -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td class="btn-container">
+                    <table role="presentation" cellpadding="0" cellspacing="0" class="btn" style="float:left;padding-right:16px;">
+                      <tr>
+                        <td>
+                          <a href="<%= postUrl %>" 
+                            style="display:inline-block;padding:12px 24px;background-color:#7c3aed;color:#ffffff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:700;box-shadow:0 4px 10px rgba(124, 58, 237, 0.2);">
+                            Read Full Post
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" cellpadding="0" cellspacing="0" class="btn" style="float:left;">
+                      <tr>
+                        <td>
+                          <a href="<%= appUrl %>/blog" 
+                            style="display:inline-block;padding:11px 24px;background-color:#ffffff;color:#7c3aed;text-decoration:none;border-radius:10px;font-size:14px;font-weight:700;border:1.5px solid #7c3aed;">
+                            Explore More
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="footer" style="padding:32px 48px;background-color:#f8fafc;border-top:1px solid #f1f5f9;text-align:center;">
+              <p style="margin:0 0 12px;color:#64748b;font-size:14px;font-weight:600;">
+                Connect with <%= appName %>
+              </p>
+              <p style="margin:0 0 16px;color:#94a3b8;font-size:12px;line-height:1.6;">
+                You're receiving this because you subscribed to our newsletter.<br/>
+                Don't want these emails? <a href="<%= unsubscribeUrl %>" style="color:#7c3aed;text-decoration:none;font-weight:600;">Unsubscribe here</a>.
+              </p>
+              <table role="presentation" align="center" style="margin:0 auto;">
+                <tr>
+                  <td style="color:#cbd5e1;font-size:12px;">
+                    &copy; <%= year %> <%= appName %>. All rights reserved.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+        <!-- Extra spacing for Gmail etc -->
+        <div style="height:20px; line-height:20px; font-size:20px;">&nbsp;</div>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+
